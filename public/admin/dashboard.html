@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — PlaceMe</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+</head>
+<body>
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">🎓</div>
+            <div><div class="brand-text">PlaceMe</div><div class="brand-sub">Admin Panel</div></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main</div>
+            <button class="nav-item active" onclick="showPanel('dashboard')"><span class="nav-icon">📊</span>Dashboard</button>
+            <div class="nav-label">Management</div>
+            <button class="nav-item" onclick="showPanel('students')"><span class="nav-icon">👨‍🎓</span>Students</button>
+            <button class="nav-item" onclick="showPanel('companies')"><span class="nav-icon">🏢</span>Companies</button>
+            <button class="nav-item" onclick="showPanel('jobs')"><span class="nav-icon">💼</span>Jobs</button>
+            <button class="nav-item" onclick="showPanel('applications')"><span class="nav-icon">📋</span>Applications</button>
+            <button class="nav-item" onclick="showPanel('announcements')"><span class="nav-icon">📢</span>Notice Board</button>
+            <div class="nav-label">Analytics</div>
+            <button class="nav-item" onclick="showPanel('reports')"><span class="nav-icon">📈</span>Reports</button>
+            <button class="nav-item" onclick="showPanel('email')"><span class="nav-icon">📧</span>Email Services</button>
+            <button class="nav-item" onclick="showPanel('notifications')"><span class="nav-icon">🔔</span>Notifications <span class="nav-badge" id="notifCount" style="display:none">0</span></button>
+            <button class="nav-item" onclick="showPanel('support')"><span class="nav-icon">💬</span>Support Tickets</button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-info"><div class="user-name" id="userName">Admin</div><div class="user-role">Placement Officer</div></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="Api.logout()">🚪 Sign Out</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <span style="font-size:0.82rem;color:var(--text-muted)" id="headerDate"></span>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <!-- Dashboard Panel -->
+            <div class="panel active" id="panel-dashboard">
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="card" style="margin-top:1.5rem;">
+                    <h3 style="margin-bottom:1rem;">Recent Applications</h3>
+                    <div class="table-wrapper"><table class="data-table"><thead><tr>
+                        <th>Student</th><th>Company</th><th>Role</th><th>Status</th><th>Date</th>
+                    </tr></thead><tbody id="recentAppsBody"><tr><td colspan="5" class="empty-state"><p>Loading...</p></td></tr></tbody></table></div>
+                </div>
+            </div>
+
+            <!-- Students Panel -->
+            <div class="panel" id="panel-students">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px;">
+                    <div class="search-box"><span class="search-icon">🔍</span><input type="text" class="form-control" placeholder="Search students..." id="searchStudents" oninput="filterStudents()" style="padding-left:40px;width:300px;"></div>
+                </div>
+                <div class="table-wrapper"><table class="data-table"><thead><tr>
+                    <th>Name</th><th>Email</th><th>Dept</th><th>CGPA</th><th>Status</th><th>Placed</th><th>Actions</th>
+                </tr></thead><tbody id="studentsBody"><tr><td colspan="7" class="empty-state"><p>Loading...</p></td></tr></tbody></table></div>
+            </div>
+
+            <!-- Companies Panel -->
+            <div class="panel" id="panel-companies">
+                <div class="table-wrapper"><table class="data-table"><thead><tr>
+                    <th>Company</th><th>Email</th><th>Website</th><th>Status</th><th>Actions</th>
+                </tr></thead><tbody id="companiesBody"><tr><td colspan="5" class="empty-state"><p>Loading...</p></td></tr></tbody></table></div>
+            </div>
+
+            <!-- Jobs Panel -->
+            <div class="panel" id="panel-jobs">
+                <div class="table-wrapper"><table class="data-table"><thead><tr>
+                    <th>Role</th><th>Company</th><th>Package</th><th>CGPA Req</th><th>Dept</th><th>Status</th><th>Actions</th>
+                </tr></thead><tbody id="jobsBody"><tr><td colspan="7" class="empty-state"><p>Loading...</p></td></tr></tbody></table></div>
+            </div>
+
+            <!-- Applications Panel -->
+            <div class="panel" id="panel-applications">
+                <div class="table-wrapper"><table class="data-table"><thead><tr>
+                    <th>Student</th><th>Company</th><th>Role</th><th>CGPA</th><th>Dept</th><th>Status</th><th>Date</th>
+                </tr></thead><tbody id="applicationsBody"><tr><td colspan="7" class="empty-state"><p>Loading...</p></td></tr></tbody></table></div>
+            </div>
+
+            <!-- Reports Panel -->
+            <div class="panel" id="panel-reports">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+                    <div id="reportStats" class="stats-grid" style="flex:1;"></div>
+                    <button class="btn btn-outline btn-sm" onclick="window.print()" style="margin-left:20px;">🖨️ Export to PDF</button>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem;">
+                    <div class="card"><h3 style="margin-bottom:1rem;">Department-wise Placements</h3><div id="deptReport"></div></div>
+                    <div class="card"><h3 style="margin-bottom:1rem;">Company-wise Selections</h3><div id="companyReport"></div></div>
+                </div>
+            </div>
+
+            <!-- Email Services Panel -->
+            <div class="panel" id="panel-email">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <h3>Email Delivery Status</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openTestEmailModal()">✉️ Send Test Email</button>
+                </div>
+                <div id="emailHealthGrid" class="stats-grid" style="margin-bottom: 2rem;">
+                    <!-- Health stats populated via JS -->
+                </div>
+                
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Provider Statistics</h3>
+                        <div class="table-wrapper"><table class="data-table">
+                            <thead><tr><th>Provider</th><th>Status</th><th>Count</th></tr></thead>
+                            <tbody id="emailProviderStatsBody"><tr><td colspan="3" class="empty-state">Loading...</td></tr></tbody>
+                        </table></div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem;">Recent Deliveries</h3>
+                        <div class="table-wrapper"><table class="data-table">
+                            <thead><tr><th>Recipient</th><th>Provider</th><th>Status</th><th>Time</th></tr></thead>
+                            <tbody id="recentEmailsBody"><tr><td colspan="4" class="empty-state">Loading...</td></tr></tbody>
+                        </table></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements Panel -->
+            <div class="panel" id="panel-announcements">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <h3>Official Announcements</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openAnnouncementModal()">➕ Post New Notice</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Title</th><th>Target</th><th>Date</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="announcementsBody">
+                            <tr><td colspan="4" class="empty-state">Loading notices...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Notifications Panel -->
+            <div class="panel" id="panel-notifications">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h3>Notifications</h3>
+                    <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all as read</button>
+                </div>
+                <div class="notification-list" id="notificationsList"></div>
+            </div>
+
+            <!-- Support Tickets Panel -->
+            <div class="panel" id="panel-support">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Student</th><th>Subject</th><th>Dept</th><th>Status</th><th>Submitted</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="ticketsBody">
+                            <tr><td colspan="6" class="empty-state">Loading tickets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Edit Student Modal -->
+<div class="modal-overlay" id="editStudentModal" style="display:none;">
+    <div class="modal">
+        <div class="modal-header"><h3>Edit Student</h3><button class="modal-close" onclick="closeModal('editStudentModal')">✕</button></div>
+        <div class="modal-body">
+            <form id="editStudentForm">
+                <input type="hidden" id="esId">
+                <div class="register-grid">
+                    <div class="form-group"><label class="form-label">Name</label><input type="text" id="esName" class="form-control" required></div>
+                    <div class="form-group"><label class="form-label">Email</label><input type="email" id="esEmail" class="form-control" required></div>
+                    <div class="form-group"><label class="form-label">Department</label>
+                        <select id="esDept" class="form-control"><option value="CSE">CSE</option><option value="ECE">ECE</option><option value="EEE">EEE</option><option value="ME">ME</option><option value="CE">CE</option><option value="IT">IT</option><option value="MBA">MBA</option><option value="Other">Other</option></select>
+                    </div>
+                    <div class="form-group"><label class="form-label">CGPA</label><input type="number" id="esCgpa" class="form-control" step="0.1" min="0" max="10"></div>
+                    <div class="form-group"><label class="form-label">10th %</label><input type="number" id="es10th" class="form-control" step="0.01" min="0" max="100"></div>
+                    <div class="form-group"><label class="form-label">12th %</label><input type="number" id="es12th" class="form-control" step="0.01" min="0" max="100"></div>
+                    <div class="form-group"><label class="form-label">Phone</label><input type="text" id="esPhone" class="form-control"></div>
+                    <div class="form-group"><label class="form-label">Verified</label><select id="esVerified" class="form-control"><option value="1">Yes</option><option value="0">No</option></select></div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('editStudentModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveStudent()">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- Student Applications Modal -->
+<div class="modal-overlay" id="studentAppsModal" style="display:none;">
+    <div class="modal" style="max-width:800px;">
+        <div class="modal-header"><h3>Application History</h3><button class="modal-close" onclick="closeModal('studentAppsModal')">✕</button></div>
+        <div class="modal-body">
+            <div class="table-wrapper"><table class="data-table"><thead><tr>
+                <th>Company</th><th>Role</th><th>Package</th><th>Status</th><th>Date</th>
+            </tr></thead><tbody id="studentAppsBody"></tbody></table></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('studentAppsModal')">Close</button></div>
+    </div>
+</div>
+
+<!-- Reply Ticket Modal -->
+<div class="modal-overlay" id="replyTicketModal" style="display:none;">
+    <div class="modal">
+        <div class="modal-header"><h3>Reply to Support Ticket</h3><button class="modal-close" onclick="closeModal('replyTicketModal')">✕</button></div>
+        <div class="modal-body">
+            <div id="ticketDetail" style="margin-bottom:1.5rem; padding:1rem; background:rgba(255,255,255,0.05); border-radius:8px;">
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Student Message:</div>
+                <div id="ticketMessage" style="font-size:0.95rem; line-height:1.5; color:var(--text-main);"></div>
+            </div>
+            <form id="replyForm">
+                <input type="hidden" id="rtId">
+                <div class="form-group">
+                    <label class="form-label">Your Response</label>
+                    <textarea id="rtReply" class="form-control" rows="5" placeholder="Type your solution or response here..." required></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('replyTicketModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="submitReply()">📤 Send Reply & Close</button>
+        </div>
+    </div>
+</div>
+<!-- Post Announcement Modal -->
+<div class="modal-overlay" id="announcementModal" style="display:none;">
+    <div class="modal">
+        <div class="modal-header"><h3>Post Official Announcement</h3><button class="modal-close" onclick="closeModal('announcementModal')">✕</button></div>
+        <div class="modal-body">
+            <form id="announcementForm">
+                <div class="form-group">
+                    <label class="form-label">Announcement Title</label>
+                    <input type="text" id="annTitle" class="form-control" placeholder="e.g. TCS Interview Schedule" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea id="annContent" class="form-control" rows="5" placeholder="Enter the details of the announcement..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Target Audience</label>
+                    <select id="annTarget" class="form-control">
+                        <option value="all">Everyone (Students & Companies)</option>
+                        <option value="student">Students Only</option>
+                        <option value="company">Companies Only</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('announcementModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="submitAnnouncement()">📢 Post Announcement</button>
+        </div>
+    </div>
+</div>
+
+<!-- Send Test Email Modal -->
+<div class="modal-overlay" id="testEmailModal" style="display:none;">
+    <div class="modal">
+        <div class="modal-header"><h3>Send Test Email</h3><button class="modal-close" onclick="closeModal('testEmailModal')">✕</button></div>
+        <div class="modal-body">
+            <form id="testEmailForm" onsubmit="event.preventDefault(); submitTestEmail();">
+                <div class="form-group">
+                    <label class="form-label">Recipient Email Address</label>
+                    <input type="email" id="testEmailTo" class="form-control" placeholder="admin@example.com" required>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.4;">
+                    A configuration email will be sent to this address to verify your SMTP/SendGrid setup.
+                </p>
+                <div id="testEmailResult" style="margin-top: 1rem; display: none; padding: 1rem; border-radius: 8px;"></div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('testEmailModal'); document.getElementById('testEmailResult').style.display = 'none';">Close</button>
+            <button class="btn btn-primary" onclick="submitTestEmail()">📤 Send Email</button>
+        </div>
+    </div>
+</div>
+
+<!-- Socket.IO Client Library (CDN) — enables real-time WebSocket connection -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/ticker.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/voice.js"></script>
+<!-- Real-time socket client — auto-updates UI on server pushes -->
+<script src="/js/socket-client.js"></script>
+</body>
+</html>

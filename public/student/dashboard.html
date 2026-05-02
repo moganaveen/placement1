@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — PlaceMe</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+</head>
+<body>
+<div class="dashboard-layout">
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">🎓</div>
+            <div><div class="brand-text">PlaceMe</div><div class="brand-sub">Student Panel</div></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main</div>
+            <button class="nav-item active" onclick="showPanel('dashboard')"><span class="nav-icon">📊</span>Dashboard</button>
+            <div class="nav-label">Profile</div>
+            <button class="nav-item" onclick="showPanel('profile')"><span class="nav-icon">👤</span>My Profile</button>
+            <button class="nav-item" onclick="showPanel('resume')"><span class="nav-icon">📄</span>Resume</button>
+            <div class="nav-label">Placements</div>
+            <button class="nav-item" onclick="showPanel('jobs')"><span class="nav-icon">💼</span>Eligible Jobs</button>
+            <button class="nav-item" onclick="showPanel('applications')"><span class="nav-icon">📋</span>My Applications</button>
+            
+
+
+            <div class="nav-label">More</div>
+            <button class="nav-item" onclick="showPanel('support')"><span class="nav-icon">💬</span>Help & Support</button>
+            <button class="nav-item" onclick="showPanel('notifications')"><span class="nav-icon">🔔</span>Notifications <span class="nav-badge" id="notifCount" style="display:none">0</span></button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">S</div>
+                <div class="user-info"><div class="user-name" id="userName">Student</div><div class="user-role">Student</div></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="Api.logout()">🚪 Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="content-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <!-- Dashboard -->
+            <div class="panel active" id="panel-dashboard">
+                <div class="bento-grid">
+                    <div class="bento-tile profile-tile">
+                        <div class="profile-header" id="dashProfile"></div>
+                    </div>
+
+                    <div class="bento-tile progress-tile">
+                        <!-- Profile Completeness -->
+                        <div id="completenessContainer"></div>
+                    </div>
+                    
+                    <div class="bento-tile chart-tile">
+                        <!-- Analytics Section -->
+                        <div class="chart-container-wrapper animate-fade-in-up stagger-2" style="display: none;" id="chartWrapper">
+                            <div class="card">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                                    <h3 style="font-size:1.1rem; font-weight:700;">📊 Placement Journey</h3>
+                                </div>
+                                <div style="height: 300px; position: relative;">
+                                    <canvas id="placementChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-tile notice-tile">
+                        <div class="card" style="height:100%;">
+                            <h3 style="margin-bottom:1rem; display:flex; align-items:center; gap:8px;">📢 Notice Board</h3>
+                            <div id="announcementFeed" class="notification-list" style="max-height:300px; overflow-y:auto;">
+                                <div class="empty-state">Loading notices...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bento-tile stats-tile">
+                        <div class="stats-grid" id="dashStats"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="panel" id="panel-profile">
+                <div class="card" style="max-width:700px;">
+                    <h3 style="margin-bottom:1.25rem;">Edit Profile</h3>
+                    <form id="profileForm">
+                        <div class="register-grid">
+                            <div class="form-group"><label class="form-label">Name</label><input type="text" id="pName" class="form-control" required></div>
+                            <div class="form-group"><label class="form-label">Department</label>
+                                <select id="pDept" class="form-control"><option value="CSE">CSE</option><option value="ECE">ECE</option><option value="EEE">EEE</option><option value="ME">ME</option><option value="CE">CE</option><option value="IT">IT</option><option value="MBA">MBA</option><option value="Other">Other</option></select>
+                            </div>
+                            <div class="form-group"><label class="form-label">CGPA</label><input type="number" id="pCgpa" class="form-control" step="0.1" min="0" max="10"></div>
+                            <div class="form-group"><label class="form-label">Phone</label><input type="tel" id="pPhone" class="form-control"></div>
+                            <div class="form-group"><label class="form-label">10th Marks (%)</label><input type="number" id="p10th" class="form-control" step="0.01" min="0" max="100"></div>
+                            <div class="form-group"><label class="form-label">12th Marks (%)</label><input type="number" id="p12th" class="form-control" step="0.01" min="0" max="100"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">💾 Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Resume -->
+            <div class="panel" id="panel-resume">
+                <div class="card" style="max-width:500px;">
+                    <h3 style="margin-bottom:1rem;">📄 Resume Upload</h3>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.25rem;">Upload your resume (PDF, DOC, DOCX — max 5MB)</p>
+                    <div id="currentResume" style="margin-bottom:1rem;"></div>
+                    <form id="resumeForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <input type="file" id="resumeFile" class="form-control" accept=".pdf,.doc,.docx" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">📤 Upload Resume</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Eligible Jobs -->
+            <div class="panel" id="panel-jobs">
+                <div class="jobs-grid" id="jobsGrid">
+                    <div class="empty-state"><div class="loading-spinner" style="width:40px;height:40px;margin:0 auto 1rem;"></div><p>Loading eligible jobs...</p></div>
+                </div>
+            </div>
+
+            <!-- Applications -->
+            <div class="panel" id="panel-applications">
+                <div class="table-wrapper"><table class="data-table"><thead><tr>
+                    <th>Company</th><th>Role</th><th>Package</th><th>Status</th><th>Applied</th><th>Interview</th>
+                </tr></thead><tbody id="appsBody"><tr><td colspan="6"><p>Loading...</p></td></tr></tbody></table></div>
+            </div>
+
+            <!-- Support Helpdesk -->
+            <div class="panel" id="panel-support">
+                <div style="display:grid; grid-template-columns: 1fr 1.5fr; gap:1.5rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom:1.25rem;">🆕 New Support Ticket</h3>
+                        <form id="ticketForm">
+                            <div class="form-group"><label class="form-label">Subject</label><input type="text" id="tSubject" class="form-control" placeholder="e.g. Resume upload error" required></div>
+                            <div class="form-group"><label class="form-label">Message</label><textarea id="tMessage" class="form-control" rows="5" placeholder="Describe your issue in detail..." required></textarea></div>
+                            <button type="submit" class="btn btn-primary" style="width:100%">📤 Submit Ticket</button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom:1.25rem;">📬 Your Tickets</h3>
+                        <div id="ticketsList" class="notification-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="panel" id="panel-notifications">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h3>Notifications</h3>
+                    <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+                </div>
+                <div class="notification-list" id="notifList"></div>
+            </div>
+
+
+
+        </div>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<button class="chatbot-toggler">
+    <span>🤖</span>
+</button>
+<div class="chatbot">
+    <header>
+        <h2>PlaceMe Assistant</h2>
+        <div class="status">● Online</div>
+    </header>
+    <ul class="chatbox">
+        <li class="chat incoming">
+            <span>🤖</span>
+            <p>Hi there! I'm PlaceMe Assistant. How can I help you today?</p>
+        </li>
+    </ul>
+    <div class="chat-suggestions">
+        <div class="suggestion-chip" onclick="handleSuggestion('Which companies can I apply?')">🏢 Which companies?</div>
+        <div class="suggestion-chip" onclick="handleSuggestion('How to improve my skills?')">📈 Skill Advice</div>
+        <div class="suggestion-chip" onclick="handleSuggestion('Check my application status')">📋 App Status</div>
+    </div>
+    <div class="chat-input">
+        <textarea placeholder="Ask me anything..." spellcheck="false" required></textarea>
+        <span>➤</span>
+    </div>
+</div>
+
+<!-- Socket.IO Client Library (CDN) — enables real-time WebSocket connection -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/ticker.js"></script>
+<script src="/js/student.js"></script>
+<script src="/js/voice.js"></script>
+<script src="/js/chatbot.js"></script>
+<!-- Real-time socket client — auto-updates UI on server pushes -->
+<script src="/js/socket-client.js"></script>
+
+</body>
+</html>

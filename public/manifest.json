@@ -1,0 +1,17 @@
+{
+  "name": "PlaceMe Portal",
+  "short_name": "PlaceMe",
+  "description": "College Placement Portal for Students, Companies, and Administration",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#6C63FF",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "192x192 256x256 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

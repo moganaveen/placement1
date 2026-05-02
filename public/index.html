@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="College Placement Portal — Connecting students, companies, and placement administrators for seamless campus recruitment.">
+    <title>College Placement Portal — Campus Recruitment Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="/" class="navbar-brand">
+            <div class="logo-icon">🎓</div>
+            <span>PlaceMe</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/companies.html">Companies</a></li>
+            <li><a href="/login.html">Login</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <a href="/login.html" class="btn btn-ghost btn-sm">Sign In</a>
+            <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.querySelector('.navbar-links').classList.toggle('show')">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text animate-fade-in-up">
+                <h1>Your Gateway to<br><span class="highlight">Dream Placements</span></h1>
+                <p>Connect with top companies, track your applications, and land your dream job — all through our intelligent placement management system.</p>
+                <div class="hero-actions">
+                    <a href="/register.html" class="btn btn-primary btn-lg">Register Now →</a>
+                    <a href="/companies.html" class="btn btn-outline btn-lg">View Companies</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat-card stagger-1 animate-fade-in-up">
+                    <div class="stat-number" data-count="500">500+</div>
+                    <div class="stat-text">Students Placed</div>
+                </div>
+                <div class="hero-stat-card stagger-2 animate-fade-in-up">
+                    <div class="stat-number" data-count="50">50+</div>
+                    <div class="stat-text">Recruiting Companies</div>
+                </div>
+                <div class="hero-stat-card stagger-3 animate-fade-in-up">
+                    <div class="stat-number" data-count="12">12 LPA</div>
+                    <div class="stat-text">Highest Package</div>
+                </div>
+                <div class="hero-stat-card stagger-4 animate-fade-in-up">
+                    <div class="stat-number" data-count="95">95%</div>
+                    <div class="stat-text">Placement Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <h2 class="section-title">Why Choose <span style="background:var(--gradient-primary);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">PlaceMe</span>?</h2>
+        <p class="section-subtitle">A complete placement ecosystem designed for modern campus recruitment</p>
+        <div class="features-grid">
+            <div class="feature-card animate-fade-in-up stagger-1">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Eligibility</h3>
+                <p>Automatically filters and shows only the jobs you qualify for based on CGPA, department, and skills.</p>
+            </div>
+            <div class="feature-card animate-fade-in-up stagger-2">
+                <div class="feature-icon">📊</div>
+                <h3>Real-Time Tracking</h3>
+                <p>Track your application status in real-time — from applied to shortlisted to selected.</p>
+            </div>
+            <div class="feature-card animate-fade-in-up stagger-3">
+                <div class="feature-icon">🏢</div>
+                <h3>Company Portal</h3>
+                <p>Companies can post jobs, set criteria, view eligible students, and manage selections effortlessly.</p>
+            </div>
+            <div class="feature-card animate-fade-in-up stagger-4">
+                <div class="feature-icon">📋</div>
+                <h3>Admin Dashboard</h3>
+                <p>Placement officers manage everything — students, companies, jobs, and generate placement reports.</p>
+            </div>
+            <div class="feature-card animate-fade-in-up stagger-5">
+                <div class="feature-icon">📄</div>
+                <h3>Resume Upload</h3>
+                <p>Upload and manage your resume. Companies can directly view resumes of eligible candidates.</p>
+            </div>
+            <div class="feature-card animate-fade-in-up stagger-1">
+                <div class="feature-icon">🔔</div>
+                <h3>Instant Notifications</h3>
+                <p>Get notified instantly when you're shortlisted, selected, or when new opportunities arise.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="section" style="background: var(--bg-card); border-radius: 0; max-width: 100%; padding: 5rem 2rem;">
+        <div style="max-width:1200px; margin:0 auto;">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Simple steps to your dream placement</p>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <div class="feature-card" style="background: var(--bg-dark);">
+                    <div class="feature-icon" style="background: rgba(108,99,255,0.15); color: var(--primary-light);">1️⃣</div>
+                    <h3>Register & Build Profile</h3>
+                    <p>Sign up, enter your academic details, upload resume, and complete your profile.</p>
+                </div>
+                <div class="feature-card" style="background: var(--bg-dark);">
+                    <div class="feature-icon" style="background: rgba(0,210,255,0.15); color: var(--accent);">2️⃣</div>
+                    <h3>Browse Eligible Jobs</h3>
+                    <p>View companies and jobs filtered by your CGPA and department automatically.</p>
+                </div>
+                <div class="feature-card" style="background: var(--bg-dark);">
+                    <div class="feature-icon" style="background: rgba(16,185,129,0.15); color: var(--success);">3️⃣</div>
+                    <h3>Apply & Get Selected</h3>
+                    <p>Apply to matching jobs, track status, and get notified on selections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand"><div class="logo-icon" style="width:32px;height:32px;background:var(--gradient-primary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🎓</div> PlaceMe</div>
+                <p class="footer-desc">A modern placement management portal connecting students with top companies for campus recruitment.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/companies.html">Companies</a></li>
+                    <li><a href="/login.html">Login</a></li>
+                    <li><a href="/register.html">Register</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>For Students</h4>
+                <ul class="footer-links">
+                    <li><a href="/register.html">Student Registration</a></li>
+                    <li><a href="/login.html">Student Login</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>For Companies</h4>
+                <ul class="footer-links">
+                    <li><a href="/register.html">Company Registration</a></li>
+                    <li><a href="/login.html">Company Login</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 PlaceMe — College Placement Portal. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="/js/ticker.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Intersection observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    if (entry.target.classList.contains('hero-stat-card')) {
+                        // Optional: trigger count animation here if we want it to repeat
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-fade-in-up, .animate-slide-left').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // Dynamic Stats Fetching
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats/public-summary');
+                const data = await response.json();
+                
+                if (data.studentsPlaced !== undefined) {
+                    animateValue("studentsPlaced", 0, data.studentsPlaced, 2000, "+");
+                    animateValue("totalCompanies", 0, data.totalCompanies, 2000, "+");
+                    animateValue("highestPackage", 0, data.highestPackage, 2000, " LPA");
+                    animateValue("placementRate", 0, data.placementRate, 2000, "%");
+                }
+            } catch (err) {
+                console.error('Failed to load stats:', err);
+            }
+        }
+
+        function animateValue(id, start, end, duration, suffix) {
+            const obj = document.querySelector(`[data-stat="${id}"]`);
+            if (!obj) return;
+            if (end === 0) { obj.innerHTML = "0" + suffix; return; }
+            
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = current + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Add identifiers and call loadStats
+        document.addEventListener('DOMContentLoaded', () => {
+            const statElements = document.querySelectorAll('.stat-number');
+            const keys = ["studentsPlaced", "totalCompanies", "highestPackage", "placementRate"];
+            statElements.forEach((el, index) => {
+                el.setAttribute('data-stat', keys[index]);
+                el.innerHTML = "0"; // Start at 0
+            });
+            loadStats();
+        });
+    </script>
+</body>
+</html>

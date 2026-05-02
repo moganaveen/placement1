@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard — PlaceMe</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+</head>
+<body>
+<div class="dashboard-layout">
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">🎓</div>
+            <div><div class="brand-text">PlaceMe</div><div class="brand-sub">Company Panel</div></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main</div>
+            <button class="nav-item active" onclick="showPanel('dashboard')"><span class="nav-icon">📊</span>Dashboard</button>
+            <div class="nav-label">Recruitment</div>
+            <button class="nav-item" onclick="showPanel('profile')"><span class="nav-icon">🏢</span>Company Profile</button>
+            <button class="nav-item" onclick="showPanel('postjob')"><span class="nav-icon">📝</span>Post a Job</button>
+            <button class="nav-item" onclick="showPanel('jobs')"><span class="nav-icon">💼</span>Posted Jobs</button>
+            <button class="nav-item" onclick="showPanel('applicants')"><span class="nav-icon">👥</span>All Applicants</button>
+            <button class="nav-item" onclick="showPanel('notifications')"><span class="nav-icon">🔔</span>Notifications <span class="nav-badge" id="notifCount" style="display:none">0</span></button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">C</div>
+                <div class="user-info"><div class="user-name" id="userName">Company</div><div class="user-role">Recruiter</div></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="Api.logout()">🚪 Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="content-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <!-- Dashboard -->
+            <div class="panel active" id="panel-dashboard">
+                <div class="profile-header" id="companyHeader"></div>
+                <div class="stats-grid" id="companyStats"></div>
+                <h3 style="margin:1.5rem 0 1rem;">Your Job Postings</h3>
+                <div style="display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem;">
+                    <div id="dashJobs"></div>
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem; display:flex; align-items:center; gap:8px;">📢 Notice Board</h3>
+                        <div id="announcementFeed" class="notification-list" style="max-height:400px; overflow-y:auto;">
+                            <div class="empty-state">Loading notices...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Profile -->
+            <div class="panel" id="panel-profile">
+                <div class="card" style="max-width:600px;">
+                    <h3 style="margin-bottom:1.25rem;">Edit Company Profile</h3>
+                    <form id="compProfileForm">
+                        <div class="form-group"><label class="form-label">Company Name</label><input type="text" id="cpName" class="form-control" required></div>
+                        <div class="form-group"><label class="form-label">Website</label><input type="url" id="cpWebsite" class="form-control"></div>
+                        <div class="form-group"><label class="form-label">Description</label><textarea id="cpDesc" class="form-control" rows="4"></textarea></div>
+                        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Post Job -->
+            <div class="panel" id="panel-postjob">
+                <div class="card" style="max-width:700px;">
+                    <h3 style="margin-bottom:1.25rem;">Post a New Job</h3>
+                    <form id="postJobForm">
+                        <div class="register-grid">
+                            <div class="form-group"><label class="form-label">Job Role *</label><input type="text" id="jRole" class="form-control" placeholder="e.g. Software Developer" required></div>
+                            <div class="form-group"><label class="form-label">Package (LPA)</label><input type="number" id="jPackage" class="form-control" step="0.5" min="0" placeholder="e.g. 8.0"></div>
+                            <div class="form-group"><label class="form-label">Min CGPA</label><input type="number" id="jCgpa" class="form-control" step="0.1" min="0" max="10" placeholder="e.g. 7.0"></div>
+                            <div class="form-group"><label class="form-label">Vacancies</label><input type="number" id="jVacancies" class="form-control" min="1" placeholder="e.g. 10"></div>
+                            <div class="form-group"><label class="form-label">Department(s)</label><input type="text" id="jDept" class="form-control" placeholder="e.g. CSE,IT (blank=all)"></div>
+                            <div class="form-group"><label class="form-label">Last Date</label><input type="date" id="jLastDate" class="form-control"></div>
+                            <div class="form-group full-width"><label class="form-label">Skills Required</label><input type="text" id="jSkills" class="form-control" placeholder="e.g. Java, Python, SQL"></div>
+                            <div class="form-group full-width"><label class="form-label">Job Description</label><textarea id="jDesc" class="form-control" rows="3" placeholder="Describe the role..."></textarea></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">📤 Post Job</button>
+                        <p class="form-text" style="margin-top:0.75rem;">⚠️ Job postings require admin approval before being visible to students.</p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Posted Jobs -->
+            <div class="panel" id="panel-jobs">
+                <div id="postedJobs"></div>
+            </div>
+
+            <!-- All Applicants -->
+            <div class="panel" id="panel-applicants">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h3>All Applicants</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Applied For</th>
+                                <th>Dept / CGPA</th>
+                                <th>Resume</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allApplicantsList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="panel" id="panel-notifications">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h3>Notifications</h3>
+                    <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+                </div>
+                <div class="notification-list" id="notifList"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Applicants Modal -->
+<div class="modal-overlay" id="applicantsModal" style="display:none;">
+    <div class="modal" style="max-width:750px;">
+        <div class="modal-header"><h3 id="applicantsTitle">Applicants</h3><button class="modal-close" onclick="closeModal('applicantsModal')">✕</button></div>
+        <div class="modal-body">
+            <div class="table-wrapper"><table class="data-table"><thead><tr>
+                <th>Name</th><th>Dept</th><th>CGPA</th><th>Resume</th><th>Status</th><th>Action</th>
+            </tr></thead><tbody id="applicantsBody"></tbody></table></div>
+        </div>
+    </div>
+</div>
+
+<!-- Student Profile Modal -->
+<div class="modal-overlay" id="studentProfileModal" style="display:none; z-index: 1050;">
+    <div class="modal" style="max-width:650px;">
+        <div class="modal-header"><h3 id="spTitle">Student Profile</h3><button class="modal-close" onclick="closeModal('studentProfileModal')">✕</button></div>
+        <div class="modal-body" id="spBody">
+            <!-- Profile content will be injected here -->
+        </div>
+    </div>
+</div>
+
+<!-- Socket.IO Client Library (CDN) — enables real-time WebSocket connection -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/ticker.js"></script>
+<script src="/js/company.js"></script>
+<!-- Real-time socket client — auto-updates UI on server pushes -->
+<script src="/js/socket-client.js"></script>
+</body>
+</html>

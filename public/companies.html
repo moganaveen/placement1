@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Companies recruiting through our placement portal">
+    <title>Companies — PlaceMe</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="/" class="navbar-brand">
+            <div class="logo-icon">🎓</div>
+            <span>PlaceMe</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/companies.html" class="active">Companies</a></li>
+            <li><a href="/login.html">Login</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <a href="/login.html" class="btn btn-ghost btn-sm">Sign In</a>
+            <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <div style="padding: calc(var(--header-height) + 3rem) 2rem 4rem; max-width:1200px; margin:0 auto;">
+        <h1 class="section-title" style="margin-bottom:0.5rem;">Our Recruiting Partners</h1>
+        <p class="section-subtitle">Top companies that recruit from our campus</p>
+
+        <div id="companiesList" class="companies-grid">
+            <div class="empty-state">
+                <div class="loading-spinner" style="width:40px;height:40px;margin:0 auto 1rem;"></div>
+                <p>Loading companies...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom" style="border-top:none; margin-top:0; padding-top:0;">
+            &copy; 2025 PlaceMe — College Placement Portal. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/utils.js"></script>
+    <script>
+        // Load public companies list (no auth required, use direct fetch)
+        async function loadCompanies() {
+            try {
+                const res = await fetch('/api/admin/companies');
+                // This endpoint requires admin auth, so for public page we'll show static data
+                // Fallback to showing predefined companies
+                throw new Error('Use fallback');
+            } catch {
+                const companies = [
+                    { company_name: 'TCS', description: 'Tata Consultancy Services - Leading IT services', website: 'https://tcs.com' },
+                    { company_name: 'Infosys', description: 'Global leader in next-generation digital services', website: 'https://infosys.com' },
+                    { company_name: 'Wipro', description: 'Leading technology services and consulting', website: 'https://wipro.com' },
+                    { company_name: 'Microsoft', description: 'American multinational technology corporation', website: 'https://microsoft.com' },
+                    { company_name: 'Google', description: 'Multinational technology company', website: 'https://google.com' },
+                    { company_name: 'Amazon', description: 'Global technology and e-commerce leader', website: 'https://amazon.com' },
+                    { company_name: 'Deloitte', description: 'Professional services and consulting firm', website: 'https://deloitte.com' },
+                    { company_name: 'Accenture', description: 'Global professional services company', website: 'https://accenture.com' }
+                ];
+                const container = document.getElementById('companiesList');
+                container.innerHTML = companies.map(c => `
+                    <div class="company-card">
+                        <div class="company-logo">${c.company_name.substring(0, 2).toUpperCase()}</div>
+                        <h4>${c.company_name}</h4>
+                        <p style="color:var(--text-secondary);font-size:0.82rem;margin:0.5rem 0;">${c.description}</p>
+                        ${c.website ? `<a href="${c.website}" target="_blank" style="font-size:0.8rem;">Visit Website →</a>` : ''}
+                    </div>
+                `).join('');
+            }
+        }
+        loadCompanies();
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
